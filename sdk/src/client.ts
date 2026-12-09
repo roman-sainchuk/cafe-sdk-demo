@@ -851,8 +851,6 @@ export type RevokeTokenVariables = {
     body: RevokeTokenBody;
 };
 
-export type GetAuthorizationServerMetadataResult = AuthorizationServerMetadata;
-
 /**
  * Per-operation `args`/`result` shapes (plus `kind: 'sse'` for event streams) — the
  * type-level companion of `OPERATIONS` that gives `createClient<Ops>` its typed methods.
@@ -963,10 +961,6 @@ export type Ops = {
         };
         result: RevokeTokenResult;
     };
-    getAuthorizationServerMetadata: {
-        args: {};
-        result: GetAuthorizationServerMetadataResult;
-    };
 };
 
 /**
@@ -991,8 +985,7 @@ export const OPERATIONS = {
     updateOAuth2Client: { id: "updateOAuth2Client", method: "PUT", path: "/oauth2/register/{clientId}", tags: ["Authorization"], params: [{ name: "clientId", in: "path" }], body: { contentType: "application/json" }, security: [[{ scheme: "RegistrationAccessToken", kind: "bearer" }]] },
     deleteOAuth2Client: { id: "deleteOAuth2Client", method: "DELETE", path: "/oauth2/register/{clientId}", tags: ["Authorization"], params: [{ name: "clientId", in: "path" }], responseKind: "void", security: [[{ scheme: "RegistrationAccessToken", kind: "bearer" }]] },
     createAccessToken: { id: "createAccessToken", method: "POST", path: "/oauth2/token", tags: ["Authorization"], body: { contentType: "application/x-www-form-urlencoded" } },
-    revokeToken: { id: "revokeToken", method: "POST", path: "/oauth2/revoke", tags: ["Authorization"], body: { contentType: "application/x-www-form-urlencoded" }, responseKind: "void" },
-    getAuthorizationServerMetadata: { id: "getAuthorizationServerMetadata", method: "GET", path: "/.well-known/oauth-authorization-server", tags: ["Authorization"] }
+    revokeToken: { id: "revokeToken", method: "POST", path: "/oauth2/revoke", tags: ["Authorization"], body: { contentType: "application/x-www-form-urlencoded" }, responseKind: "void" }
 } as const satisfies Record<string, OperationDescriptor>;
 
 export type OperationId = (typeof OPERATIONS)[keyof typeof OPERATIONS]["id"];
@@ -2634,4 +2627,4 @@ export function createClient<
 export const client = createClient<Ops, OperationId, OperationPath, OperationTag>(OPERATIONS, { serverUrl: "https://api.cafe.redocly.com", clientHeader: "redocly-client-generator" });
 
 export const { configure, use } = client;
-export const { listMenuItems, createMenuItem, deleteMenuItem, getMenuItemPhoto, listOrders, createOrder, getOrderById, deleteOrder, updateOrder, listOrderItems, getRevenue, registerOAuth2Client, getOAuth2Client, updateOAuth2Client, deleteOAuth2Client, createAccessToken, revokeToken, getAuthorizationServerMetadata } = client;
+export const { listMenuItems, createMenuItem, deleteMenuItem, getMenuItemPhoto, listOrders, createOrder, getOrderById, deleteOrder, updateOrder, listOrderItems, getRevenue, registerOAuth2Client, getOAuth2Client, updateOAuth2Client, deleteOAuth2Client, createAccessToken, revokeToken } = client;
